@@ -27,7 +27,7 @@ import org.apache.logging.log4j.Logger;
 public class SquirrelWitchery {
     public static final String MODID = "squirrelwitchery";
     public static final String MODNAME = "Squirrel Witchery";
-    public static final String MODVERSION = "1.1.0";
+    public static final String MODVERSION = "1.1.1";
     public static final Logger LOGGER = LogManager.getLogger(MODNAME);
     public static final CreativeTabs creativeItemsTab = new CreativeTabs(MODID) {
         @Override
