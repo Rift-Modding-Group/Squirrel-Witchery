@@ -41,42 +41,42 @@ public final class SquirrelWitcheryAspects {
                 new AspectPair(Aspect.MAGIC, 5)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.WITCH_HAT, true,
+                SquirrelWitcheryItems.WITCH_HAT, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 89), new AspectPair(Aspect.CRAFT, 7), new AspectPair(Aspect.MAGIC, 7)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.WITCH_ROBE, true,
+                SquirrelWitcheryItems.WITCH_ROBE, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 156), new AspectPair(Aspect.CRAFT, 36), new AspectPair(Aspect.MAGIC, 13)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.WITCH_SKIRT, true,
+                SquirrelWitcheryItems.WITCH_SKIRT, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 136), new AspectPair(Aspect.CRAFT, 31), new AspectPair(Aspect.MAGIC, 12)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.WITCH_BOOTS, true,
+                SquirrelWitcheryItems.WITCH_BOOTS, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 78), new AspectPair(Aspect.CRAFT, 18), new AspectPair(Aspect.MAGIC, 10)
         ));
         //note to self: in gimp, use 0x791aa1 to color dark witch costume
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.DARK_WITCH_HAT, true,
+                SquirrelWitcheryItems.DARK_WITCH_HAT, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 89), new AspectPair(Aspect.MAGIC, 15),
                 new AspectPair(Aspect.LIGHT, 64), new AspectPair(Aspect.DARKNESS, 64),
                 new AspectPair(Aspect.CRAFT, 18), new AspectPair(Aspect.FLUX, 6)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.DARK_WITCH_ROBE, true,
+                SquirrelWitcheryItems.DARK_WITCH_ROBE, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 140), new AspectPair(Aspect.MAGIC, 14),
                 new AspectPair(Aspect.LIFE, 48), new AspectPair(Aspect.DEATH, 48),
                 new AspectPair(Aspect.CRAFT, 31), new AspectPair(Aspect.ELDRITCH, 10)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.DARK_WITCH_SKIRT, true,
+                SquirrelWitcheryItems.DARK_WITCH_SKIRT, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 125), new AspectPair(Aspect.MAGIC, 13),
                 new AspectPair(Aspect.ORDER, 32), new AspectPair(Aspect.ENTROPY, 32),
                 new AspectPair(Aspect.CRAFT, 27), new AspectPair(Aspect.ELDRITCH, 8)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.DARK_WITCH_BOOTS, true,
+                SquirrelWitcheryItems.DARK_WITCH_BOOTS, OreDictionary.WILDCARD_VALUE, true,
                 new AspectPair(RISUNIUM, 78), new AspectPair(Aspect.MAGIC, 12),
                 new AspectPair(Aspect.CRAFT, 9), new AspectPair(Aspect.FLUX, 6)
         ));
@@ -117,7 +117,7 @@ public final class SquirrelWitcheryAspects {
                 new AspectPair(Aspect.TOOL, 35), new AspectPair(Aspect.MECHANISM, 25)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
-                SquirrelWitcheryItems.SQUIRREL_TAIL_HAMMER, false,
+                SquirrelWitcheryItems.SQUIRREL_TAIL_HAMMER, OreDictionary.WILDCARD_VALUE, false,
                 new AspectPair(Aspect.AVERSION, 12)
         ));
         ASPECT_ASSIGNMENTS.add(new AspectAssignment<Item>(
@@ -197,7 +197,10 @@ public final class SquirrelWitcheryAspects {
         for (AspectAssignment<?> itemAspectAssignment : ASPECT_ASSIGNMENTS) {
             ItemStack itemStack;
             if (itemAspectAssignment.object instanceof Item item) {
-                itemStack = new ItemStack(item);
+                int metadataToUse;
+                if (itemAspectAssignment.metadata == OreDictionary.WILDCARD_VALUE) metadataToUse = 0;
+                else metadataToUse = itemAspectAssignment.metadata;
+                itemStack = new ItemStack(item, 1, metadataToUse);
             }
             else if (itemAspectAssignment.object instanceof Block block) itemStack = new ItemStack(block);
             else throw new RuntimeException();
@@ -213,14 +216,18 @@ public final class SquirrelWitcheryAspects {
                 aspects.merge(aspectPair.aspect, aspectPair.amount);
             }
 
-            if (itemStack.getItem() instanceof ItemArmor) {
+            if (itemAspectAssignment.metadata == OreDictionary.WILDCARD_VALUE) {
                 itemStack.setItemDamage(OreDictionary.WILDCARD_VALUE);
             }
             event.register.registerObjectTag(itemStack, aspects);
         }
     }
 
-    private record AspectAssignment<T> (T object, boolean clearExistingAspects, AspectPair... aspects) {}
+    private record AspectAssignment<T>(T object, int metadata, boolean clearExistingAspects, AspectPair... aspects) {
+        private AspectAssignment(T object, boolean clearExistingAspects, AspectPair... aspects) {
+            this(object, 0, clearExistingAspects, aspects);
+        }
+    }
 
     private record AspectPair(Aspect aspect, int amount) {}
 }

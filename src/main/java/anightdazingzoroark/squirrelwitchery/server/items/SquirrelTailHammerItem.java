@@ -15,7 +15,7 @@ public class SquirrelTailHammerItem extends Item {
     public SquirrelTailHammerItem() {
         super();
         this.setMaxStackSize(1);
-        this.setMaxDamage(64);
+        this.setMaxDamage(24);
     }
 
     @Override
