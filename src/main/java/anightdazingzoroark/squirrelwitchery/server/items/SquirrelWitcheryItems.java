@@ -117,7 +117,7 @@ public class SquirrelWitcheryItems {
         EXPLOSIVE_NUT = registerItem(new ExplosiveNutItem(), "explosive_nut", true);
         GWS_PILL = registerItem(new GWSPillItem(), "gws_pill", true);
         SQUIRREL_TAIL_HAMMER = registerItem(new SquirrelTailHammerItem(), "squirrel_tail_hammer", true);
-        MAGICAL_SQUIRREL_ESSENCE = registerItem(new Item().setMaxStackSize(1), "magical_squirrel_essence", false);
+        MAGICAL_SQUIRREL_ESSENCE = registerItem(new MagicalSquirrelEssenceItem(), "magical_squirrel_essence", false);
     }
 
     public static void addOreDicTags() {

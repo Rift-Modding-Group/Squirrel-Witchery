@@ -18,6 +18,7 @@ import anightdazingzoroark.squirrelwitchery.server.entity.ai.MagicalSquirrelPath
 import anightdazingzoroark.squirrelwitchery.server.entity.ai.MagicalSquirrelRangedAttackBehavior;
 import anightdazingzoroark.squirrelwitchery.server.entity.ai.MagicalSquirrelWeaponType;
 import anightdazingzoroark.squirrelwitchery.server.inventory.MagicalSquirrelInventory;
+import anightdazingzoroark.squirrelwitchery.server.items.MagicalSquirrelEssenceItem;
 import anightdazingzoroark.squirrelwitchery.server.items.NutsaberItem;
 import anightdazingzoroark.squirrelwitchery.server.items.SquirrelWitcheryItems;
 import anightdazingzoroark.squirrelwitchery.server.items.WitchShotgunItem;
@@ -595,12 +596,7 @@ public class MagicalSquirrelEntity extends EntityTameable implements IAnimatable
 
                 //define essence item
                 ItemStack essenceItem = new ItemStack(SquirrelWitcheryItems.MAGICAL_SQUIRREL_ESSENCE);
-                NBTTagCompound squirrelData = new NBTTagCompound();
-                if (this.getOwnerId() != null) squirrelData.setUniqueId("Owner", this.getOwnerId());
-                squirrelData.setBoolean("Transformed", this.getTransformed());
-                squirrelData.setByte("Behavior", (byte) this.getBehavior().ordinal());
-                squirrelData.setString("CustomName", this.getCustomNameTag());
-                squirrelData.setBoolean("CustomNameVisible", this.getAlwaysRenderNameTag());
+                NBTTagCompound squirrelData = MagicalSquirrelEssenceItem.createNBTFromEntity(this);
                 essenceItem.setTagInfo("MagicalSquirrel", squirrelData);
                 essenceEntity.addEssenceItem(essenceItem);
 

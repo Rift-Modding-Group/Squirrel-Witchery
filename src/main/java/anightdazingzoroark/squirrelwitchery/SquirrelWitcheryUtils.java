@@ -32,7 +32,8 @@ public class SquirrelWitcheryUtils {
     }
 
     @Nullable
-    public static Entity getEntityWithUUID(@NotNull World world, @NotNull UUID uuid) {
+    public static Entity getEntityWithUUID(@Nullable World world, @NotNull UUID uuid) {
+        if (world == null) return null;
         for (Entity entity : world.loadedEntityList) {
             if (entity == null) continue;
             if (entity.getUniqueID().equals(uuid)) return entity;

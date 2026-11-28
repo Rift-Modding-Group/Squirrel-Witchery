@@ -43,6 +43,8 @@ item.squirrel_fur_jacket.name=Squirrel Fur Jacket
 item.squirrel_fur_skirt.name=Squirrel Fur Skirt
 item.squirrel_fur_shoes.name=Squirrel Fur Shoes
 item.magical_squirrel_essence.name=Magical Squirrel Essence
+item.magical_squirrel_essence.owner=Owner: %s
+item.magical_squirrel_essence.death_time=Death Time: %s
 
 subtitles.squirrelwitchery.nutsaber_activate=Nutsaber activates
 subtitles.squirrelwitchery.nutsaber_swing=Nutsaber swings
